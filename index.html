@@ -3,235 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#16051d">
-<title>Christmas Universe ✨</title>
+<meta name="theme-color" content="#100b12">
+<title>Christmas Wonderland ✨</title>
 <style>
-:root{--gold:#ffe8a3;--red:#ff4965;--mint:#67ffd2;--night:#10051e}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;min-height:100%;font-family:Georgia,serif;color:#fff;background:var(--night);overflow-x:hidden}
-button{font:700 15px Arial,sans-serif;border:0;border-radius:999px;padding:15px 24px;color:#fff;background:linear-gradient(135deg,#ff5c70,#b50d42);box-shadow:0 8px 28px #0008,0 0 22px #ff486655;cursor:pointer;transition:.25s}
-button:hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.13)}
-button:active{transform:scale(.97)}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-.hidden{display:none!important}
-#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#542052 0,#1e0b32 48%,#080511 100%);transition:opacity 1s,visibility 1s}
-#intro:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 0 18%,#0009 75%);pointer-events:none}
-.intro-content{position:relative;z-index:2;padding:24px;width:min(92%,650px)}
-.eyebrow{font:700 11px Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#ffe7aa}
-h1{font-size:clamp(38px,8vw,78px);line-height:1.02;margin:18px 0;color:#fff0c5;text-shadow:0 0 15px #ffcf75,0 0 50px #ed64ad88}
-.intro-copy{font:15px/1.7 Arial,sans-serif;color:#ead9f5;max-width:460px;margin:0 auto 25px}
-.portal{width:min(58vw,290px);aspect-ratio:1;border-radius:50%;margin:0 auto 28px;position:relative;display:grid;place-items:center;background:radial-gradient(circle,#fff5c8 0 2%,#e68bff 4%,#7d3fd2 19%,#241044 42%,transparent 63%);filter:drop-shadow(0 0 30px #d86bff)}
-.portal:before,.portal:after{content:"";position:absolute;inset:8%;border:2px solid #ffe6a4;border-radius:50%;box-shadow:0 0 18px #ffdd8b,inset 0 0 24px #e77bff;animation:spin 12s linear infinite}
-.portal:after{inset:0;border-color:#9fffee;transform:rotateX(65deg);animation:spin 8s linear infinite reverse}
-.portal-core{font-size:clamp(42px,9vw,72px);filter:drop-shadow(0 0 14px #fff)}
-@keyframes spin{to{transform:rotate(360deg)}}
-#world{min-height:100svh;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#8a1835 0,#42102c 48%,#10051e 100%)}
-#world:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 100%,#ffb65b33,transparent 35%),linear-gradient(90deg,#17051d99,transparent 24% 76%,#17051d99)}
-.curtain{position:absolute;top:-5%;height:110%;width:15%;z-index:-1;background:linear-gradient(90deg,#230412,#a31c38 35%,#4c0a25 78%,#1b0618);box-shadow:inset -14px 0 22px #ff9c7540,0 0 35px #08000b}
-.curtain.left{left:-5%;border-radius:0 0 45% 0}.curtain.right{right:-5%;transform:scaleX(-1);border-radius:0 0 45% 0}
-.topbar{position:relative;z-index:5;text-align:center;padding:24px 15px 0}
-.topbar .eyebrow{color:#ffe4a0}
-.topbar h2{font-size:clamp(28px,5vw,48px);margin:8px 0 4px;color:#fff0ca;text-shadow:0 0 18px #ffcc77}
-.topbar p{font:13px Arial,sans-serif;color:#ffe3e6;margin:0}
-.sleigh{position:absolute;z-index:4;top:18%;left:-35%;font-size:clamp(42px,7vw,75px);white-space:nowrap;filter:drop-shadow(0 0 14px #ffdf9a);animation:fly 19s linear infinite}
-.sleigh span{font:12px Arial,sans-serif;color:#ffe6aa;vertical-align:middle}
-@keyframes fly{0%{transform:translateX(0) translateY(0)}45%{transform:translateX(100vw) translateY(-35px)}50%{transform:translateX(115vw) translateY(-15px)}100%{transform:translateX(190vw) translateY(15px)}}
-.world-layout{position:relative;z-index:2;max-width:1100px;margin:18px auto 0;padding:0 18px 35px;display:grid;grid-template-columns:1fr minmax(240px,360px) 1fr;gap:15px;align-items:center}
-.side-card{background:#190b28a8;border:1px solid #ffe6a344;box-shadow:0 12px 40px #09000d77,inset 0 0 25px #ffb6d00b;backdrop-filter:blur(8px);border-radius:22px;padding:18px}
-.side-card h3{color:#ffe5a2;margin:0 0 8px;font-size:20px}
-.side-card p{font:13px/1.6 Arial,sans-serif;color:#ead8e9;margin:0 0 13px}
-.tree-stage{height:min(58vh,540px);min-height:390px;position:relative;display:flex;justify-content:center;align-items:center;filter:drop-shadow(0 15px 24px #07000b99)}
-.tree{position:relative;width:100%;height:100%;max-width:360px}
-.star{position:absolute;z-index:5;top:1%;left:50%;transform:translateX(-50%);font-size:clamp(40px,7vw,62px);color:#fff0a4;text-shadow:0 0 12px #fff,0 0 34px #ffcf47;animation:twinkle 1.5s ease-in-out infinite alternate}
-@keyframes twinkle{to{filter:brightness(1.8);transform:translateX(-50%) scale(1.16)}}
-.layer{position:absolute;left:50%;height:0;width:0;transform:translateX(-50%);border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid var(--green);filter:drop-shadow(0 8px 2px #03472c)}
-.l1{top:12%;--w:15%;--h:22%;--green:#16a866}.l2{top:23%;--w:23%;--h:25%;--green:#0b9659}.l3{top:36%;--w:31%;--h:27%;--green:#087d4c}.l4{top:49%;--w:39%;--h:29%;--green:#087247}.l5{top:62%;--w:47%;--h:29%;--green:#075e3c}
-.trunk{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:13%;width:10%;background:linear-gradient(90deg,#4b1c0e,#b46a32,#4b1c0e);border-radius:4px}
-.bow{position:absolute;z-index:6;top:9%;left:50%;transform:translateX(-50%);font-size:clamp(35px,6vw,55px);filter:drop-shadow(0 0 8px #ff7181)}
-.decor{position:absolute;inset:16% 12% 10%;z-index:7;pointer-events:none}
-.bauble{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 30% 25%,white,#ffd45d 45%,#a14a00);box-shadow:0 0 12px #ffd45d}
-.bauble:nth-child(1){left:44%;top:8%}.bauble:nth-child(2){left:25%;top:30%;background:radial-gradient(circle at 30% 25%,white,#ff506b 45%,#87001e)}.bauble:nth-child(3){right:22%;top:32%}.bauble:nth-child(4){left:13%;top:53%;background:radial-gradient(circle at 30% 25%,white,#69eaff 45%,#075c91)}.bauble:nth-child(5){right:13%;top:56%}.bauble:nth-child(6){left:39%;top:70%;background:radial-gradient(circle at 30% 25%,white,#ff506b 45%,#87001e)}.bauble:nth-child(7){right:38%;top:76%}
-.lights{position:absolute;inset:12% 8% 8%;z-index:8;pointer-events:none}
-.light{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff1a0;box-shadow:0 0 10px 3px #ffe16a;animation:blink .8s infinite alternate}
-.light:nth-child(3n){background:#ff6478;box-shadow:0 0 10px 3px #ff405b}.light:nth-child(3n+1){background:#70efff;box-shadow:0 0 10px 3px #36dfff}
-@keyframes blink{to{opacity:.2;transform:scale(.5)}}
-.calendar-head{text-align:center;margin-bottom:12px}
-.calendar-head h3{margin-bottom:4px}
-.calendar-head small{font:11px Arial,sans-serif;color:#e9c9df}
-.doors{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
-.door{aspect-ratio:1;position:relative;padding:0;border-radius:9px;border:1px solid #ffdf9d;background:linear-gradient(145deg,#d63851,#74132f);font:700 15px Georgia,serif;color:#ffe9ad;box-shadow:inset 0 0 10px #ffb4a355,0 4px 9px #05000866;min-width:0}
-.door:before{content:"✦";position:absolute;top:3px;left:5px;font-size:8px;color:#fff4c4}
-.door.opened{background:linear-gradient(145deg,#137e6b,#064b4a);color:#fff;box-shadow:0 0 14px #5fffd766}
-.door.opened:after{content:"✓";position:absolute;right:5px;bottom:3px;font:12px Arial;color:#b9ffe8}
-.door:hover{transform:scale(1.06)}
-.footer-note{font:11px/1.5 Arial,sans-serif;color:#cdb6d1;text-align:center;margin-top:10px}
-.center-actions{text-align:center;margin:0 auto 25px;position:relative;z-index:5;padding:0 15px}
-.center-actions p{font:13px Arial,sans-serif;color:#ffe7dc;margin:0 0 12px}
-#surprise{background:linear-gradient(135deg,#00b98f,#00695f);border:1px solid #8dffe0;margin-left:8px}
-.snow{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
-.flake{position:absolute;top:-22px;color:#fff;text-shadow:0 0 8px #fff;animation:fall linear infinite}
-@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(360deg)}}
-#modal{position:fixed;inset:0;z-index:30;background:#090311c9;display:grid;place-items:center;padding:20px;backdrop-filter:blur(8px)}
-.modal-box{width:min(92%,420px);text-align:center;padding:30px 24px;border-radius:24px;border:1px solid #ffe4a0;background:radial-gradient(circle at top,#70274e,#24102e 70%);box-shadow:0 0 50px #ffcf7555}
-.modal-icon{font-size:48px}.modal-box h3{font-size:27px;color:#ffe6a3;margin:10px 0}.modal-box p{font:14px/1.6 Arial,sans-serif;color:#f4e4f2}
-#closeModal{background:linear-gradient(135deg,#b38a39,#76501b);margin-top:10px}
-#toast{position:fixed;z-index:40;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;background:#180d25;border:1px solid #ffe3a0;border-radius:30px;padding:12px 18px;font:13px Arial,sans-serif;transition:.3s;pointer-events:none;text-align:center;width:max-content;max-width:90%}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:760px){
- .world-layout{grid-template-columns:1fr;max-width:520px;gap:12px;margin-top:12px}
- .tree-stage{height:390px;min-height:350px;grid-row:1}
- .side-card{padding:15px}
- .calendar-card{grid-row:2}
- .wish-card{grid-row:3}
- .topbar{padding-top:18px}
- .sleigh{top:14%}
-}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+:root{--red:#a31529;--dark:#100b12;--green:#075b3d;--gold:#f8d477;--white:#fffaf0}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:var(--dark);color:var(--white);font-family:Poppins,sans-serif;overflow-x:hidden}button,input,select{font:inherit}button{cursor:pointer}section{padding:85px 7%;position:relative}a{color:inherit;text-decoration:none}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}#glitter{position:fixed;inset:0;pointer-events:none;z-index:1;background-image:radial-gradient(#f8d477 1px,transparent 1px),radial-gradient(#fff 1px,transparent 1px);background-size:110px 110px,170px 170px;background-position:0 0,50px 70px;opacity:.18;animation:glitter 15s linear infinite}@keyframes glitter{to{background-position:110px 220px,220px 0}}
+#intro{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse,#164b34,#100b12 70%);overflow:hidden}.intro-content{position:relative;z-index:3;padding:25px}.intro-content .big{font-size:clamp(65px,13vw,130px)}.intro-content h1{font:clamp(40px,7vw,75px) 'Great Vibes',cursive;color:var(--gold);text-shadow:0 0 25px #e6a52c}.intro-content p{margin:18px 0 30px;color:#e8d7b0}.magic-btn{border:1px solid var(--gold);padding:16px 28px;border-radius:50px;background:linear-gradient(120deg,#c08a28,#ffdf83,#b47a20);color:#251507;font-weight:700;box-shadow:0 0 25px #e8b64b88;transition:.3s}.magic-btn:hover{transform:scale(1.08);box-shadow:0 0 40px #f8d477}.curtain{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#480b18,#9b1728,#420913);z-index:2;transition:transform 1.8s cubic-bezier(.7,0,.2,1)}.curtain.left{left:0;border-right:3px solid #d8ad56}.curtain.right{right:0;border-left:3px solid #d8ad56}#intro.open .left{transform:translateX(-105%)}#intro.open .right{transform:translateX(105%)}#intro.open .intro-content{opacity:0;transition:opacity .5s}#intro.hidden{display:none}
+header{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 6%;background:#100b12e8;backdrop-filter:blur(15px);border-bottom:1px solid #d8ad5633}.logo{font:28px 'Great Vibes',cursive;color:var(--gold)}nav{display:flex;gap:23px;align-items:center}nav a{font-size:12px;color:#eee;transition:.3s}nav a:hover{color:var(--gold)}.menu-btn{display:none;background:none;color:white;border:0;font-size:26px}
+.hero{min-height:640px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at center,#18513b 0%,#10251e 42%,#100b12 85%);padding-top:80px}.hero-inner{position:relative;z-index:2}.eyebrow{letter-spacing:5px;color:var(--gold);font-size:12px}.hero h1{font:clamp(48px,9vw,105px) 'Great Vibes',cursive;color:#ffe6a0;margin:18px 0;text-shadow:0 0 25px #d69b3d}.hero p{font-size:15px;color:#e6d9c6;margin-bottom:30px}.hero .emoji{font-size:50px;animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-15px)}}
+.section-title{text-align:center;margin-bottom:45px}.section-title span{font-size:12px;letter-spacing:5px;color:var(--gold)}.section-title h2{font:clamp(37px,5vw,55px) 'Great Vibes',cursive;color:var(--gold);margin-top:8px}.section-title p{color:#c7b9a5;font-size:13px;margin-top:10px}
+.tree-section{background:linear-gradient(135deg,#10251e,#101015 70%);text-align:center}.tree-stage{min-height:430px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.tree{position:relative;width:260px;height:365px;filter:drop-shadow(0 15px 20px #0008);animation:sway 4s ease-in-out infinite}@keyframes sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}.star{position:absolute;top:-37px;left:50%;transform:translateX(-50%);font-size:58px;color:#ffdf76;z-index:5;text-shadow:0 0 12px gold,0 0 35px gold;animation:twinkle 1.4s infinite alternate}@keyframes twinkle{to{filter:brightness(1.8);transform:translateX(-50%) scale(1.15)}}.layer{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #087146;filter:drop-shadow(0 5px 2px #032f1e)}.layer.one{top:12px;--w:68px;--h:105px}.layer.two{top:85px;--w:105px;--h:145px;border-bottom-color:#08603d}.layer.three{top:178px;--w:132px;--h:165px;border-bottom-color:#064a31}.trunk{position:absolute;bottom:-8px;left:108px;width:45px;height:55px;background:linear-gradient(90deg,#573019,#a16a38,#583019)}.tree-ribbon{position:absolute;top:90px;left:12px;width:235px;height:200px;border:6px solid transparent;border-left-color:#c91f32;border-bottom-color:#e33c42;border-radius:50%;transform:rotate(-20deg);filter:drop-shadow(0 0 5px red)}.ornament{position:absolute;width:15px;height:15px;border-radius:50%;background:#ffce55;box-shadow:0 0 12px currentColor;z-index:4}.red{background:#ed3346;color:#ed3346}.blue{background:#60c8ed;color:#60c8ed}.pink{background:#f49bc9;color:#f49bc9}.gold{background:#ffdb72;color:#ffdb72}.light-string{position:absolute;inset:25px 35px 35px 35px;border:3px dotted #f9d578;border-radius:50%;transform:rotate(-20deg);z-index:3;opacity:.85;animation:twinkle 1s infinite alternate}.tree-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+.btn{padding:12px 23px;border-radius:30px;background:var(--red);color:white;border:1px solid #d6a84e;transition:.3s;font-size:13px}.btn:hover{background:#c92b40;transform:translateY(-3px);box-shadow:0 5px 20px #a3152966}.btn.green{background:#08613f}
+.music-control{position:fixed;right:18px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;background:#17271fef;border:1px solid var(--gold);padding:10px 14px;border-radius:35px;box-shadow:0 0 15px #f8d47733}.music-control button{background:none;color:var(--gold);border:0;font-size:21px}.music-control input{width:65px;accent-color:var(--gold)}
+.calendar-section{background:linear-gradient(140deg,#3a1019,#160e16)}.calendar{max-width:600px;margin:auto;padding:25px;background:#fffaf0;color:#40231c;border:3px solid #d7ad58;border-radius:15px;box-shadow:0 15px 45px #0007}.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.cal-head h3{font:30px 'Great Vibes',cursive;color:#a31529}.cal-head button{background:#a31529;color:white;border:0;border-radius:50%;width:32px;height:32px}.weekdays,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center}.weekdays{font-size:11px;font-weight:bold;color:#a31529;margin-bottom:10px}.day{border:1px solid #ead9b7;border-radius:8px;aspect-ratio:1;background:#fff;position:relative;color:#4a3027;transition:.2s}.day:hover,.day.selected{background:#a31529;color:white;transform:scale(1.07)}.day.special:after{content:'✦';position:absolute;bottom:0;right:3px;font-size:9px;color:#bd892b}.day.empty{visibility:hidden}.calendar-note{text-align:center;font-size:12px;color:#9b7960;margin-top:16px}
+.gifts-section{background:radial-gradient(ellipse,#164a35,#100b12 75%)}.gift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:850px;margin:auto}.gift{background:linear-gradient(145deg,#163d2e,#142019);border:1px solid #cda95866;border-radius:16px;text-align:center;padding:25px 12px;transition:.3s;cursor:pointer}.gift:hover{transform:translateY(-7px);border-color:gold;box-shadow:0 0 25px #e6b84d44}.gift .icon{font-size:45px;display:block;margin-bottom:12px}.gift h3{font-size:14px;color:#ffe3a0}.gift p{font-size:10px;color:#c9bba5;margin:7px 0}.gift.added{animation:pop .5s}@keyframes pop{50%{transform:scale(1.13)}}
+.wish-section{background:linear-gradient(135deg,#210d18,#12271e)}.wish-container{max-width:750px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:25px}.wish-form,.wish-card{border:1px solid #d6ad59;border-radius:15px;padding:25px;background:#ffffff0b}.wish-form label{display:block;color:var(--gold);font-size:12px;margin:13px 0 7px}.wish-form input,.wish-form select{width:100%;padding:12px;border:1px solid #9b7945;border-radius:7px;background:#fffaf0;color:#39251d}.wish-card{background:linear-gradient(145deg,#f8e8c3,#fff9e9);color:#5d291e;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:280px;position:relative;overflow:hidden}.wish-card:before{content:'✦';position:absolute;top:12px;left:18px;color:#c39235;font-size:30px}.wish-card h3{font:32px 'Great Vibes',cursive;color:#a31529;margin:10px}.wish-card p{font:14px 'Playfair Display',serif;line-height:1.8}.wish-card .wish-sender{font-size:11px;margin-top:15px;color:#98743d}.share-actions{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap;justify-content:center}.share-actions button{font-size:11px;padding:9px 15px}
+.custom-section{background:linear-gradient(140deg,#11251e,#1b1018)}.custom-layout{display:grid;grid-template-columns:1fr 1fr;gap:35px;max-width:900px;margin:auto;align-items:center}.custom-panel{padding:25px;background:#ffffff09;border:1px solid #d6ad5966;border-radius:15px}.custom-panel label{display:block;margin:15px 0 7px;color:var(--gold);font-size:12px}.custom-panel select,.custom-panel input[type=color]{width:100%;padding:9px;border:1px solid #cba85b;border-radius:6px;background:#fffaf0;color:#222}.custom-panel input[type=color]{height:42px}.custom-preview{text-align:center;padding:30px;background:#ffffff08;border-radius:15px;border:1px solid #d6ad5966}.custom-preview .tree{margin:30px auto 15px;transform:scale(.85);transform-origin:top center}.custom-preview h3{font:30px 'Great Vibes',cursive;color:var(--gold)}
+.tree-link{background:linear-gradient(130deg,#8d1424,#14583a);text-align:center;padding:65px 15px}.tree-link h2{font:42px 'Great Vibes',cursive;color:#ffe5a1;margin-bottom:15px}.footer{text-align:center;padding:45px 15px;background:#08070b;border-top:1px solid #d5ad5855}.footer h2{font:35px 'Great Vibes',cursive;color:var(--gold)}.footer p{font-size:11px;color:#b6a894;margin-top:10px}
+.modal{position:fixed;inset:0;z-index:90;background:#000b;display:none;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex;animation:fade .3s}.modal-box{width:min(400px,100%);background:#fff5dc;color:#48271e;padding:35px 25px;text-align:center;border-radius:18px;border:2px solid #d6ad59;animation:pop .4s}.modal-box h2{font:35px 'Great Vibes',cursive;color:#a31529}.modal-box p{margin:15px 0;line-height:1.7;font-size:14px}.modal-box button{margin-top:10px}@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(max-width:700px){header{padding:12px 5%}.menu-btn{display:block}nav{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;background:#100b12;padding:20px;border-bottom:1px solid #cba85b}nav.show{display:flex}section{padding:65px 5%}.hero{min-height:550px}.gift-grid{grid-template-columns:repeat(2,1fr);gap:12px}.wish-container,.custom-layout{grid-template-columns:1fr}.tree{transform:scale(.85)}.calendar{padding:15px}.day{font-size:12px}.music-control{right:10px;bottom:10px}.music-control input{width:45px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<section id="intro">
- <div class="intro-content">
-  <div class="eyebrow">A magical Christmas experience</div>
-  <div class="portal"><div class="portal-core">🎄</div></div>
-  <h1>Enter the<br>Christmas Universe</h1>
-  <p class="intro-copy">A world of sparkling lights, secret surprises and festive magic is waiting just for you.</p>
-  <button id="enter">✨ ENTER THE MAGIC ✨</button>
- </div>
-</section>
-
-<main id="world" class="hidden">
- <div class="curtain left"></div><div class="curtain right"></div>
- <div class="sleigh">🛷 <span>HO HO HO!</span> 🦌</div>
- <header class="topbar">
-  <div class="eyebrow">Welcome to our magical world</div>
-  <h2>Christmas Wonderland 🎄</h2>
-  <p>Let the sparkle begin • Open a secret door • Share the joy</p>
- </header>
-
- <div class="world-layout">
-  <section class="side-card calendar-card">
-   <div class="calendar-head"><h3>🎁 25 Secret Doors</h3><small>Choose a door and discover a little surprise</small></div>
-   <div class="doors" id="doors"></div>
-   <div class="footer-note">Every door hides a Christmas message ✨</div>
-  </section>
-
-  <section class="tree-stage" aria-label="Animated Christmas tree">
-   <div class="tree">
-    <div class="star">✦</div><div class="bow">🎀</div>
-    <div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div><div class="layer l4"></div><div class="layer l5"></div>
-    <div class="trunk"></div>
-    <div class="decor"><i class="bauble"></i><i class="bauble"></i><i class="bauble"></i><i class="bauble"></i><i class="bauble"></i><i class="bauble"></i><i class="bauble"></i></div>
-    <div class="lights" id="lights"></div>
-   </div>
-  </section>
-
-  <section class="side-card wish-card">
-   <h3>🌟 A Little Christmas Magic</h3>
-   <p>May your days be filled with laughter, your heart with peace, and your memories with moments worth keeping.</p>
-   <p>Christmas is brighter when we celebrate together. Wishing our college family a joyful celebration!</p>
-   <button id="wish">✨ Make a Wish</button>
-   <div class="footer-note" id="wishText">Tap to receive your festive wish.</div>
-  </section>
- </div>
-
- <div class="center-actions">
-  <p id="status">Santa is flying across the sky with Christmas cheer!</p>
-  <button id="surprise">🎁 OPEN YOUR CHRISTMAS SURPRISE</button>
- </div>
-</main>
-
-<div class="snow" id="snow"></div>
-<div id="modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
- <div class="modal-box">
-  <div class="modal-icon" id="modalIcon">🎄</div>
-  <h3 id="modalTitle">A Christmas Wish</h3>
-  <p id="modalText"></p>
-  <button id="closeModal">Lovely! ✨</button>
- </div>
-</div>
-<div id="toast"></div>
-
+<canvas id="snow"></canvas><div id="glitter"></div>
+<div id="intro"><div class="curtain left"></div><div class="curtain right"></div><div class="intro-content"><div class="big">🎄</div><h1>Christmas Wonderland</h1><p>A little magic, a lot of love and endless happiness.</p><button class="magic-btn" onclick="openMagic()">🎄 Open Your Christmas Magic</button></div></div>
+<header><div class="logo">Christmas Wonderland ✨</div><button class="menu-btn" onclick="document.querySelector('nav').classList.toggle('show')">☰</button><nav><a href="#home">HOME</a><a href="#tree">TREE</a><a href="#calendar">CALENDAR</a><a href="#gifts">GIFTS</a><a href="#wishes">WISHES</a><a href="#custom">CREATE</a></nav></header>
+<section class="hero" id="home"><div class="hero-inner"><div class="eyebrow">✦ THE MOST WONDERFUL TIME OF THE YEAR ✦</div><div class="emoji">🎅🏻 ❄️ 🎁</div><h1>Merry Christmas!</h1><p>Spread Love, Joy & Happiness!</p><button class="magic-btn" onclick="document.querySelector('#tree').scrollIntoView({behavior:'smooth'})">Discover The Magic ✨</button></div></section>
+<section class="tree-section" id="tree"><div class="section-title"><span>MAGICAL CHRISTMAS MOMENT</span><h2>Our Christmas Tree</h2><p>Let the lights shine and the Christmas magic begin!</p></div><div class="tree-stage"><div class="tree" id="mainTree"><div class="star">★</div><div class="layer one"></div><div class="layer two"></div><div class="layer three"></div><div class="light-string"></div><div class="tree-ribbon"></div><div class="trunk"></div></div></div><div class="tree-actions"><button class="btn" onclick="decorateRandom()">✨ Decorate My Tree</button><button class="btn green" onclick="document.querySelector('#custom').scrollIntoView({behavior:'smooth'})">🎄 Create My Tree</button></div></section>
+<section class="calendar-section" id="calendar"><div class="section-title"><span>24 DAYS OF HAPPINESS</span><h2>Christmas Surprise Calendar</h2><p>Choose a date and discover a little Christmas surprise!</p></div><div class="calendar"><div class="cal-head"><button onclick="changeMonth(-1)">❮</button><h3 id="monthTitle">December 2026</h3><button onclick="changeMonth(1)">❯</button></div><div class="weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="days" id="calendarDays"></div><p class="calendar-note">🎁 Every date holds a special little surprise!</p></div></section>
+<section class="gifts-section" id="gifts"><div class="section-title"><span>GIVE A LITTLE MAGIC</span><h2>Free Christmas Gifts</h2><p>Pick your favourite decorations and add them to our tree!</p></div><div class="gift-grid" id="giftGrid"></div><p style="text-align:center;color:#d5c5a7;font-size:12px;margin-top:25px" id="giftStatus">Choose a gift to decorate your Christmas tree! 🎄</p></section>
+<section class="wish-section" id="wishes"><div class="section-title"><span>SHARE THE LOVE</span><h2>Send a Christmas Wish</h2><p>Make someone's Christmas extra special!</p></div><div class="wish-container"><div class="wish-form"><label>Person's Name</label><input id="wishName" placeholder="Enter their name..."><label>Choose Your Christmas Wish</label><select id="wishType" onchange="generateWish()"><option value="joy">Love & Happiness</option><option value="success">Success & Dreams</option><option value="friendship">Beautiful Friendship</option><option value="peace">Peace & Blessings</option><option value="magic">Christmas Magic</option></select><button class="btn" style="margin-top:20px;width:100%" onclick="generateWish()">✨ Generate My Wish</button></div><div><div class="wish-card" id="wishCard"><div style="font-size:35px">🎄</div><h3>Merry Christmas!</h3><p id="wishMessage">May your Christmas be filled with love, laughter and beautiful memories!</p><div class="wish-sender">WITH LOVE & WARM WISHES ❤️</div></div><div class="share-actions"><button class="btn" onclick="copyWish()">📋 Copy Wish</button><button class="btn green" onclick="shareWish()">💚 WhatsApp Share</button></div></div></div></section>
+<section class="custom-section" id="custom"><div class="section-title"><span>YOUR OWN LITTLE WONDERLAND</span><h2>Create Your Christmas Tree</h2><p>Design a tree that is as special as you!</p></div><div class="custom-layout"><div class="custom-panel"><label>Choose Tree Style</label><select id="treeStyle"><option value="classic">Classic Christmas Tree</option><option value="snow">Snowy Christmas Tree</option><option value="emerald">Emerald Green Tree</option><option value="pink">Pink Wonderland Tree</option></select><label>Tree Colour</label><input type="color" id="treeColor" value="#087146"><label>Decoration Colour</label><input type="color" id="decColor" value="#ffce55"><label>Christmas Topper</label><select id="topper"><option value="★">Golden Star ⭐</option><option value="🎀">Red Bow 🎀</option><option value="❄">Snowflake ❄️</option><option value="👑">Royal Crown 👑</option></select><label>Lights Style</label><select id="lightStyle"><option value="twinkle">Twinkling Lights</option><option value="gold">Golden Lights</option><option value="colour">Colourful Lights</option></select><button class="btn" style="width:100%;margin-top:25px" onclick="createCustomTree()">🎄 Create My Tree</button></div><div class="custom-preview"><h3>Your Magical Creation</h3><div id="customTree" class="tree"><div class="star">★</div><div class="layer one"></div><div class="layer two"></div><div class="layer three"></div><div class="light-string"></div><div class="trunk"></div></div><p style="font-size:11px;color:#d5c5a7">Made with Christmas love ❤️</p></div></div></section>
+<section class="tree-link"><div style="font-size:50px">🎁</div><h2>Your Personal Christmas Tree Awaits!</h2><p style="font-size:12px;margin-bottom:25px">Create memories, decorate your tree and share your Christmas joy!</p><button class="magic-btn" onclick="window.open('https://decomytree.io/t/swMrK6?invite=swMrK6','_blank','noopener,noreferrer')">🎁 Open Your Christmas Tree</button></section>
+<footer class="footer"><h2>Made with Christmas Magic ❤️</h2><p>May your days be merry, bright and full of beautiful memories.</p><p>🎄 Merry Christmas & Happy Holidays! 🎄</p><p style="margin-top:20px">© 2026 Christmas Wonderland</p></footer>
+<div class="music-control"><button id="musicButton" onclick="toggleMusic()">▶</button><input type="range" min="0" max="1" step=".05" value=".35" id="volume" aria-label="Music volume" oninput="setVolume(this.value)"><span style="font-size:10px;color:#f8d477">MUSIC</span></div>
+<div class="modal" id="surpriseModal" onclick="if(event.target===this)closeModal()"><div class="modal-box"><div style="font-size:45px">🎁</div><h2 id="modalTitle">Christmas Surprise!</h2><p id="modalMessage"></p><button class="btn" onclick="closeModal()">Wonderful! ❤️</button></div></div>
 <script>
-const destination='https://decomytree.io/t/swMrK6?invite=swMrK6';
-const messages=[
- 'May your Christmas sparkle with joy and kindness! ✨',
- 'Wishing you laughter, love and beautiful memories. ❤️',
- 'May every little dream find its way to you. 🌟',
- 'Keep shining — the world needs your sparkle! 💫',
- 'May your holidays be wrapped in happiness. 🎁',
- 'Good friends make the season magical. 🫶',
- 'May peace and positivity follow you everywhere. 🕊️',
- 'Here is to new memories and brighter beginnings! 🥂',
- 'You deserve a season full of wonderful surprises. 🎄',
- 'Spread kindness — it is the best Christmas gift. 💚',
- 'May your smile shine brighter than every Christmas light. 😊',
- 'Wishing you courage for every new adventure. ⭐',
- 'Let your heart be light and your dreams take flight. 🦌',
- 'May today bring a reason to celebrate. 🎉',
- 'Sending warm wishes from our college family. ❤️',
- 'May friendship make every moment unforgettable. 🤝',
- 'A little joy can make a big difference. ✨',
- 'Believe in magic, kindness and fresh starts. 🌈',
- 'May your days be merry and bright. 🎅',
- 'You make this season a little more special. 💖',
- 'May happiness find you wherever you go. ❄️',
- 'Keep making memories that make you smile. 📸',
- 'May your future glow as bright as these lights. 🌟',
- 'Wishing you a beautiful Christmas and a wonderful year ahead. 🎁',
- 'The best gift is sharing happiness with each other. Merry Christmas! 🎄'
-];
-const icons=['🎄','🎁','⭐','❄️','❤️','🦌','🔔','✨','🎅','🌟'];
-const snow=document.getElementById('snow');
-for(let i=0;i<105;i++){
- const f=document.createElement('span');f.className='flake';f.textContent=['❄','✦','•'][i%3];
- f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*15)+'px';
- f.style.animationDuration=(6+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*15)+'s';
- f.style.setProperty('--drift',(Math.random()*130-65)+'px');snow.appendChild(f);
-}
-const lights=document.getElementById('lights');
-for(let i=0;i<36;i++){
- const l=document.createElement('i');l.className='light';
- l.style.left=(50+Math.sin(i*1.8)*(12+i/36*32))+'%';l.style.top=(8+i/36*82)+'%';
- l.style.animationDelay=(Math.random()*1.6)+'s';lights.appendChild(l);
-}
-const intro=document.getElementById('intro'),world=document.getElementById('world');
-document.getElementById('enter').addEventListener('click',()=>{
- intro.style.opacity='0';intro.style.visibility='hidden';
- setTimeout(()=>{intro.remove();world.classList.remove('hidden');window.scrollTo(0,0)},850);
-});
-const doors=document.getElementById('doors');
-messages.forEach((msg,i)=>{
- const b=document.createElement('button');b.className='door';b.textContent=i+1;
- b.setAttribute('aria-label','Open secret door '+(i+1));
- b.addEventListener('click',()=>{
-  b.classList.add('opened');b.textContent=icons[i%icons.length];
-  document.getElementById('modalIcon').textContent=icons[i%icons.length];
-  document.getElementById('modalTitle').textContent='Secret Door '+(i+1);
-  document.getElementById('modalText').textContent=msg;
-  document.getElementById('modal').classList.remove('hidden');
-  document.getElementById('status').textContent='You opened secret door '+(i+1)+'! Keep discovering the magic ✨';
-  burst();
- });
- doors.appendChild(b);
-});
-document.getElementById('closeModal').addEventListener('click',()=>document.getElementById('modal').classList.add('hidden'));
-document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.add('hidden')});
-document.getElementById('wish').addEventListener('click',()=>{
- const m=messages[Math.floor(Math.random()*messages.length)];
- document.getElementById('wishText').textContent=m;burst();
-});
-document.getElementById('surprise').addEventListener('click',()=>{
- document.getElementById('status').textContent='Your special Christmas surprise is opening… 🎁';
- burst();setTimeout(()=>window.location.href=destination,700);
-});
-function burst(){
- for(let i=0;i<42;i++){
-  const c=document.createElement('i');c.style.cssText='position:fixed;z-index:25;top:-14px;left:'+Math.random()*100+'vw;width:7px;height:12px;border-radius:2px;background:'+['#ffe17b','#ff5574','#68f5d1','#fff'][i%4]+';pointer-events:none;animation:fall '+(2+Math.random()*2.5)+'s linear forwards';
-  c.style.setProperty('--drift',(Math.random()*180-90)+'px');document.body.appendChild(c);setTimeout(()=>c.remove(),4800);
- }
-}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal').classList.add('hidden')});
+function openMagic(){const intro=document.getElementById('intro');intro.classList.add('open');startFireworks();setTimeout(()=>intro.classList.add('hidden'),1900)}
+const canvas=document.getElementById('snow'),ctx=canvas.getContext('2d');let flakes=[],width,height;
+function resizeSnow(){width=canvas.width=window.innerWidth;height=canvas.height=window.innerHeight;flakes=Array.from({length:Math.min(100,Math.floor(width/9))},()=>({x:Math.random()*width,y:Math.random()*height,r:Math.random()*2.5+.7,s:Math.random()*1.2+.5,drift:Math.random()*.7-.35}))}resizeSnow();window.addEventListener('resize',resizeSnow);
+function snowFrame(){ctx.clearRect(0,0,width,height);ctx.fillStyle='rgba(255,255,255,.85)';flakes.forEach(f=>{ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.drift+Math.sin(f.y*.01)*.2;if(f.y>height){f.y=-5;f.x=Math.random()*width}if(f.x>width)f.x=0;if(f.x<0)f.x=width});requestAnimationFrame(snowFrame)}snowFrame();
+function startFireworks(){const emojis=['✨','🎆','⭐','🎇'];for(let i=0;i<20;i++)setTimeout(()=>{const el=document.createElement('div');el.textContent=emojis[Math.floor(Math.random()*emojis.length)];Object.assign(el.style,{position:'fixed',left:Math.random()*90+'%',top:Math.random()*65+'%',zIndex:80,fontSize:(20+Math.random()*25)+'px',pointerEvents:'none',transition:'all 1.5s'});document.body.appendChild(el);setTimeout(()=>{el.style.transform='translateY(-100px) scale(2)';el.style.opacity='0'},50);setTimeout(()=>el.remove(),1600)},i*90)}
+const tree=document.getElementById('mainTree'),ornamentColors=['red','gold','blue','pink'];
+function decorateRandom(){tree.querySelectorAll('.ornament').forEach(x=>x.remove());for(let i=0;i<20;i++){const o=document.createElement('span');o.className='ornament '+ornamentColors[i%4];o.style.left=(30+Math.random()*200)+'px';o.style.top=(30+Math.random()*280)+'px';o.style.animation='twinkle '+(1+Math.random()*2)+'s infinite alternate';tree.appendChild(o)}}
+const gifts=[['⭐','Golden Star','A shining star for your tree.'],['🔔','Golden Bells','Let the Christmas bells ring!'],['🎀','Red Ribbon','A beautiful festive ribbon.'],['❄️','Snowflakes','A little winter magic.'],['🎄','Mini Tree','A tiny Christmas tree.'],['🎁','Gift Box','A surprise full of happiness.'],['🧦','Stocking','A stocking of Christmas joy.'],['🟢','Green Ornament','A beautiful green decoration.'],['🕯️','Christmas Candle','A warm festive glow.']];let giftCount=0;const giftGrid=document.getElementById('giftGrid');
+gifts.forEach((g,i)=>{const card=document.createElement('div');card.className='gift';card.innerHTML=`<span class="icon">${g[0]}</span><h3>${g[1]}</h3><p>${g[2]}</p><span style="font-size:10px;color:#f8d477">+ ADD TO TREE</span>`;card.onclick=()=>{if(card.classList.contains('added'))return;card.classList.add('added');const o=document.createElement('span');o.className='ornament';o.style.background=i%2?'#f5d47c':'#ed3346';o.style.color=o.style.background;o.style.left=(25+Math.random()*205)+'px';o.style.top=(30+Math.random()*275)+'px';o.textContent=g[0];o.style.width='25px';o.style.height='25px';o.style.background='transparent';o.style.boxShadow='none';o.style.fontSize='21px';o.style.borderRadius='0';tree.appendChild(o);giftCount++;document.getElementById('giftStatus').textContent=`🎄 ${giftCount} beautiful gift(s) added to your Christmas tree!`};giftGrid.appendChild(card)});
+let calendarYear=2026,calendarMonth=11;const surprises=['You are a little Christmas star! Keep shining! ⭐','May kindness fill your heart today. ❤️','Today is perfect for sharing a smile! 😊','Believe in the magic of your dreams! ✨','May your day be filled with sweet surprises! 🎁','Send love to someone special today! 💕','Your happiness is the best Christmas gift!','A warm hug makes every day magical!','Keep spreading kindness wherever you go!','May your wishes find their way to you!','Enjoy every little beautiful moment!','You deserve all the happiness in the world!','Be someone’s reason to smile today!','Christmas is better when shared with friends!','Let your heart shine brighter than the lights!','You are special. Never forget that!','May success and joy follow you!','A little kindness can change someone’s day!','Believe, smile and sparkle!','Your presence is a beautiful gift!','Let happiness dance in your heart!','May your dreams come true!','Sending you a thousand Christmas smiles!','Merry Christmas! Spread love everywhere! 🎄'];
+function renderCalendar(){const first=new Date(calendarYear,calendarMonth,1).getDay(),total=new Date(calendarYear,calendarMonth+1,0).getDate();document.getElementById('monthTitle').textContent=new Date(calendarYear,calendarMonth,1).toLocaleString('en',{month:'long',year:'numeric'});const box=document.getElementById('calendarDays');box.innerHTML='';for(let i=0;i<first;i++){const e=document.createElement('div');e.className='day empty';box.appendChild(e)}for(let d=1;d<=total;d++){const b=document.createElement('button');b.className='day'+(calendarMonth===11&&d<=24?' special':'');b.textContent=d;b.onclick=()=>showModal(`Day ${d} Surprise 🎄`,calendarMonth===11&&d<=24?surprises[d-1]:`A new month, a new reason to smile! Have a wonderful day, ${d}! ✨`);box.appendChild(b)}}function changeMonth(dir){calendarMonth+=dir;if(calendarMonth<0){calendarMonth=11;calendarYear--}if(calendarMonth>11){calendarMonth=0;calendarYear++}renderCalendar()}renderCalendar();
+function showModal(title,message){document.getElementById('modalTitle').textContent=title;document.getElementById('modalMessage').textContent=message;document.getElementById('surpriseModal').classList.add('show')}function closeModal(){document.getElementById('surpriseModal').classList.remove('show')}
+const wishMessages={joy:'May your Christmas be filled with endless love, laughter, beautiful memories and happiness that lasts all year!',success:'May this Christmas bring new opportunities, bright dreams, success and courage to achieve everything you wish for!',friendship:'May our friendship sparkle brighter than Christmas lights. Wishing you beautiful memories and endless smiles!',peace:'May the blessings of Christmas bring peace to your heart, warmth to your home and happiness to your life!',magic:'May your Christmas be filled with magical moments, wonderful surprises and dreams that come true!'};
+function generateWish(){const name=document.getElementById('wishName').value.trim()||'My Dear Friend',type=document.getElementById('wishType').value;document.querySelector('#wishCard h3').textContent='Merry Christmas, '+name+'!';document.getElementById('wishMessage').textContent=wishMessages[type]}
+function getWishText(){return document.querySelector('#wishCard h3').textContent+'\n\n'+document.getElementById('wishMessage').textContent+'\n\nWith love & warm wishes ❤️🎄'}
+function copyWish(){const text=getWishText();if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(()=>showModal('Copied! 🎁','Your Christmas wish has been copied successfully!')).catch(()=>fallbackCopy(text))}else fallbackCopy(text)}function fallbackCopy(text){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();showModal('Copied! 🎁','Your Christmas wish is ready to share!')}function shareWish(){window.open('https://wa.me/?text='+encodeURIComponent(getWishText()),'_blank','noopener,noreferrer')}
+function createCustomTree(){const preview=document.getElementById('customTree'),colour=document.getElementById('treeColor').value,decoration=document.getElementById('decColor').value,topper=document.getElementById('topper').value,style=document.getElementById('treeStyle').value,light=document.getElementById('lightStyle').value;preview.querySelectorAll('.layer').forEach(l=>l.style.borderBottomColor=style==='pink'?'#d77ba9':style==='emerald'?'#087146':colour);preview.querySelector('.star').textContent=topper;preview.querySelector('.star').style.color=decoration;preview.querySelector('.star').style.textShadow='0 0 20px '+decoration;preview.querySelector('.light-string').style.borderColor=light==='gold'?'#f8d477':light==='colour'?'#f58ab2':decoration;preview.querySelector('.light-string').style.animationDuration=light==='twinkle'?'1s':'2s';preview.querySelectorAll('.layer').forEach(l=>l.style.filter=style==='snow'?'drop-shadow(0 0 7px #fff)':'');preview.querySelectorAll('.ornament').forEach(o=>o.remove());for(let i=0;i<14;i++){const o=document.createElement('span');o.className='ornament';o.style.background=decoration;o.style.color=decoration;o.style.left=(30+Math.random()*200)+'px';o.style.top=(35+Math.random()*270)+'px';preview.appendChild(o)}preview.style.animation='none';void preview.offsetWidth;preview.style.animation='sway 2s ease-in-out 2';showModal('Your Tree Is Ready! 🎄','Your very own Christmas Wonderland tree has been created. Enjoy your magical creation!')}
+let audioCtx=null,master=null,musicTimer=null,musicPlaying=false,nextNote=0,beat=0;const melody=[[659,1],[659,1],[659,2],[659,1],[659,1],[659,2],[659,1],[784,1],[523,1],[587,1],[659,4],[698,1],[698,1],[698,1],[698,1],[698,1],[659,1],[659,1],[659,1],[659,1],[587,1],[587,1],[659,1],[587,2],[784,2]],noteDuration=.28;
+function playNote(freq,time,duration){if(!audioCtx||!master)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(.12,time+.025);gain.gain.exponentialRampToValueAtTime(.0001,time+duration);osc.connect(gain);gain.connect(master);osc.start(time);osc.stop(time+duration+.05)}
+function scheduleMusic(){if(!musicPlaying)return;const now=audioCtx.currentTime;while(nextNote<now+1.2){const item=melody[beat%melody.length],duration=item[1]*noteDuration;playNote(item[0],nextNote,duration*.85);if(beat%4===0)playNote([131,196,175,147][Math.floor(beat/4)%4],nextNote,duration*1.5);nextNote+=duration;beat++}}
+async function toggleMusic(){if(!audioCtx){audioCtx=new(window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=Number(document.getElementById('volume').value);master.connect(audioCtx.destination)}if(audioCtx.state==='suspended')await audioCtx.resume();musicPlaying=!musicPlaying;const button=document.getElementById('musicButton');if(musicPlaying){button.textContent='❚❚';nextNote=audioCtx.currentTime+.1;musicTimer=setInterval(scheduleMusic,200);scheduleMusic()}else{button.textContent='▶';clearInterval(musicTimer)}}function setVolume(v){if(master)master.gain.value=Number(v)}
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav').classList.remove('show')));decorateRandom();
 </script>
 </body>
 </html>
